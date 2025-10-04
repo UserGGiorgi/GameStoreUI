@@ -14,29 +14,33 @@ namespace GameStoreApi.Repositories
             _context = context;
         }
 
-        public async Task<IEnumerable<Game>> GetAllGamesAsync(string culture)
+        public async Task<IEnumerable<GameDto>> GetAllGamesAsync(string culture)
         {
-            return await _context.Games
+            var games = await _context.Games
                 .Include(g => g.Localizations)
                 .Include(g => g.GameGenres)
                     .ThenInclude(gg => gg.Genre)
                 .Include(g => g.GamePlatforms)
                     .ThenInclude(gp => gp.Platform)
                 .ToListAsync();
+
+            return games.Select(game => MapToGameDto(game, culture)).ToList();
         }
 
-        public async Task<Game?> GetGameByIdAsync(int id, string culture)
+        public async Task<GameDto?> GetGameByIdAsync(int id, string culture)
         {
-            return await _context.Games
+            var game = await _context.Games
                 .Include(g => g.Localizations)
                 .Include(g => g.GameGenres)
                     .ThenInclude(gg => gg.Genre)
                 .Include(g => g.GamePlatforms)
                     .ThenInclude(gp => gp.Platform)
                 .FirstOrDefaultAsync(g => g.Id == id);
+
+            return game == null ? null : MapToGameDto(game, culture);
         }
 
-        public async Task<Game> CreateGameAsync(CreateGameDto gameDto)
+        public async Task<GameDto> CreateGameAsync(CreateGameDto gameDto)
         {
             using var transaction = await _context.Database.BeginTransactionAsync();
 
@@ -53,7 +57,6 @@ namespace GameStoreApi.Repositories
                     ReleaseDate = gameDto.ReleaseDate
                 };
 
-                // Add localizations
                 foreach (var locDto in gameDto.Localizations)
                 {
                     game.Localizations.Add(new GameLocalization
@@ -65,7 +68,6 @@ namespace GameStoreApi.Repositories
                     });
                 }
 
-                // Add genres
                 foreach (var genreName in gameDto.Genres)
                 {
                     var genre = await _context.Genres.FirstOrDefaultAsync(g => g.Name == genreName)
@@ -73,7 +75,6 @@ namespace GameStoreApi.Repositories
                     game.GameGenres.Add(new GameGenre { Genre = genre });
                 }
 
-                // Add platforms
                 foreach (var platformName in gameDto.Platforms)
                 {
                     var platform = await _context.Platforms.FirstOrDefaultAsync(p => p.Name == platformName)
@@ -85,7 +86,7 @@ namespace GameStoreApi.Repositories
                 await _context.SaveChangesAsync();
                 await transaction.CommitAsync();
 
-                return game;
+                return MapToGameDto(game, "en");
             }
             catch
             {
@@ -94,9 +95,65 @@ namespace GameStoreApi.Repositories
             }
         }
 
-        public Task<bool> UpdateGameAsync(int id, CreateGameDto gameDto)
+        public async Task<bool> UpdateGameAsync(int id, CreateGameDto gameDto)
         {
-            return Task.FromResult(true);
+            using var transaction = await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                var game = await _context.Games
+                    .Include(g => g.Localizations)
+                    .Include(g => g.GameGenres)
+                    .Include(g => g.GamePlatforms)
+                    .FirstOrDefaultAsync(g => g.Id == id);
+
+                if (game == null) return false;
+
+                game.Price = gameDto.Price;
+                game.Discount = gameDto.Discount;
+                game.Rating = gameDto.Rating;
+                game.RatingCount = gameDto.RatingCount;
+                game.ImageUrl = gameDto.ImageUrl;
+                game.FileSize = gameDto.FileSize;
+                game.ReleaseDate = gameDto.ReleaseDate;
+
+                _context.GameLocalizations.RemoveRange(game.Localizations);
+                foreach (var locDto in gameDto.Localizations)
+                {
+                    game.Localizations.Add(new GameLocalization
+                    {
+                        LanguageCode = locDto.LanguageCode,
+                        Title = locDto.Title,
+                        Description = locDto.Description,
+                        Publisher = locDto.Publisher
+                    });
+                }
+
+                _context.GameGenres.RemoveRange(game.GameGenres);
+                foreach (var genreName in gameDto.Genres)
+                {
+                    var genre = await _context.Genres.FirstOrDefaultAsync(g => g.Name == genreName)
+                                ?? new Genre { Name = genreName };
+                    game.GameGenres.Add(new GameGenre { Genre = genre });
+                }
+
+                _context.GamePlatforms.RemoveRange(game.GamePlatforms);
+                foreach (var platformName in gameDto.Platforms)
+                {
+                    var platform = await _context.Platforms.FirstOrDefaultAsync(p => p.Name == platformName)
+                                  ?? new Platform { Name = platformName };
+                    game.GamePlatforms.Add(new GamePlatform { Platform = platform });
+                }
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return true;
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
         }
 
         public async Task<bool> DeleteGameAsync(int id)
@@ -132,6 +189,35 @@ namespace GameStoreApi.Repositories
         public async Task<bool> GameExistsAsync(int id)
         {
             return await _context.Games.AnyAsync(g => g.Id == id);
+        }
+
+        private GameDto MapToGameDto(Game game, string culture)
+        {
+            var localization = game.Localizations.FirstOrDefault(l => l.LanguageCode == culture)
+                              ?? game.Localizations.FirstOrDefault(l => l.LanguageCode == "en")
+                              ?? new GameLocalization
+                              {
+                                  Title = "No Title",
+                                  Description = "No Description",
+                                  Publisher = "Unknown Publisher"
+                              };
+
+            return new GameDto
+            {
+                Id = game.Id,
+                Title = localization.Title,
+                Description = localization.Description,
+                Publisher = localization.Publisher,
+                Price = game.Price,
+                Discount = game.Discount,
+                Rating = game.Rating,
+                RatingCount = game.RatingCount,
+                ImageUrl = game.ImageUrl,
+                FileSize = game.FileSize,
+                ReleaseDate = game.ReleaseDate,
+                Genres = game.GameGenres.Select(gg => gg.Genre.Name).ToList(),
+                Platforms = game.GamePlatforms.Select(gp => gp.Platform.Name).ToList()
+            };
         }
     }
 }

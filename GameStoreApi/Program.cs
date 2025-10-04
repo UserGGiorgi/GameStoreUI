@@ -1,15 +1,22 @@
 using GameStoreApi;
 using GameStoreApi.Data;
+using GameStoreApi.HeaderFilter;
 using GameStoreApi.Middleware;
 using GameStoreApi.Repositories;
 using GameStoreApi.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "GameStore API", Version = "v1" });
+
+    c.OperationFilter<AcceptLanguageHeaderFilter>();
+});
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
