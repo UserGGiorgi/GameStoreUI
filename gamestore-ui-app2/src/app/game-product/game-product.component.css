@@ -1,0 +1,366 @@
+.game-product {
+  padding: 2rem 0;
+  background: #ffffff;
+}
+
+.loading {
+  text-align: center;
+  padding: 4rem;
+  color: #7f8c8d;
+}
+
+.back-link {
+  color: darkorange;
+  text-decoration: none;
+  margin-bottom: 1rem;
+  display: inline-block;
+  font-weight: bold;
+}
+
+.product-details {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.product-header {
+  border-bottom: 1px solid #ecf0f1;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+  .product-header h1 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 2.2rem;
+  }
+
+.price-rating {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.price-section {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #27ae60;
+}
+
+  .price.discounted {
+    color: #e74c3c;
+  }
+
+.original-price {
+  text-decoration: line-through;
+  color: #7f8c8d;
+  font-size: 1.2rem;
+}
+
+.discount-badge {
+  background: #e74c3c;
+  color: white;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.rating {
+  text-align: right;
+}
+
+.stars {
+  color: #f39c12;
+  font-size: 1.3rem;
+}
+
+.rating-text {
+  display: block;
+  color: #7f8c8d;
+  margin-top: 0.25rem;
+}
+
+.publisher-info {
+  margin-bottom: 1.5rem;
+}
+
+  .publisher-info p {
+    margin: 0.25rem 0;
+    color: #7f8c8d;
+  }
+
+.game-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.spec {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.genres {
+  margin-bottom: 1.5rem;
+}
+
+.genre-tag {
+  background-color: white;
+  color: black;
+  padding: 0.25rem 0.5rem;
+  border-radius: 10px;
+  margin: 0 0.25rem;
+  font-size: 0.9rem;
+  border: 1.5px solid darkorange;
+}
+
+.add-to-cart-btn {
+  background-color: darkorange;
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+  .add-to-cart-btn:hover {
+    background: orange;
+  }
+
+.game-description, .comments-section {
+  margin-bottom: 2rem;
+}
+
+  .game-description h2, .comments-section h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #ecf0f1;
+    padding-bottom: 0.5rem;
+  }
+
+.overall-rating {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.comment {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.comment-date {
+  color: #7f8c8d;
+}
+
+.comment-text {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: #2c3e50;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.like-btn, .reply-btn, .quote-btn {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.3s ease;
+}
+
+  .like-btn.liked {
+    background: #e74c3c;
+  }
+
+  .like-btn:hover, .reply-btn:hover, .quote-btn:hover {
+    background: #2980b9;
+  }
+
+.pagination {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 2rem;
+  align-items: center;
+}
+
+  .pagination button {
+    background: #ecf0f1;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    min-width: 40px;
+  }
+
+    .pagination button.active {
+      background: darkorange;
+      color: white;
+    }
+
+    .pagination button:hover:not(:disabled) {
+      background: #bdc3c7;
+    }
+
+    .pagination button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+@media (max-width: 768px) {
+  .product-details {
+    padding: 1rem;
+  }
+
+  .product-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .price-rating {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .game-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .comment-header {
+    flex-direction: column;
+  }
+}
+
+.product-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.product-image-section {
+  position: sticky;
+  top: 2rem;
+}
+
+.product-info {
+  padding: 0 1rem;
+}
+
+.game-image {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 8px;
+}
+.product-image {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.main-image {
+  margin-bottom: 1rem;
+}
+
+.image-thumbnails {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.thumbnail {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.price.discounted {
+  color: #e74c3c;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #95a5a6;
+  margin-left: 0.5rem;
+}
+
+.discount-badge {
+  background: #e74c3c;
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  margin-left: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.tax-info {
+  background: #f8f9fa;
+  padding: 0.5rem;
+  border-radius: 4px;
+  margin: 1rem 0;
+}
+
+.like-btn.liked {
+  background: #e74c3c;
+  color: white;
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+}
+@media (max-width: 768px) {
+  .product-details {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .product-image-section {
+    position: static;
+  }
+}

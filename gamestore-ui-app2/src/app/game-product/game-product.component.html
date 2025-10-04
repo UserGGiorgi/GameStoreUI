@@ -1,0 +1,111 @@
+<div class="game-product" *ngIf="game; else loading">
+  <div class="container">
+    <a routerLink="/games" class="back-link">← Go Back to Game List</a>
+
+    <div class="product-details">
+      <div class="product-image-section">
+        <div class="main-image">
+          <img [src]="game.imageUrl" [alt]="game.title" class="product-image">
+        </div>
+      </div>
+
+      <div class="product-info">
+        <div class="product-header">
+          <h1>{{game.title}}</h1>
+          <div class="price-rating">
+            <div class="price-section">
+              <span class="price" [class.discounted]="game.discount">
+                ${{getFinalPrice().toFixed(2)}}
+              </span>
+              <span *ngIf="game.discount" class="original-price">
+                ${{game.price.toFixed(2)}}
+              </span>
+              <span *ngIf="game.discount" class="discount-badge">
+                -{{game.discount}}%
+              </span>
+            </div>
+            <div class="rating">
+              <span class="stars">{{getStarRating(game.rating)}}</span>
+              <span class="rating-text">{{game.rating.toFixed(1)}} ({{game.ratingCount}} Reviews)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="publisher-info">
+          <p><strong>{{game.publisher}}</strong></p>
+          <p>Released {{formatDate(game.releaseDate)}}</p>
+        </div>
+
+        <div class="game-specs">
+          <div class="spec">
+            <strong>Playable on</strong>
+            <span>{{game.platforms.join(', ')}}</span>
+          </div>
+          <div class="spec" *ngIf="game.fileSize">
+            <strong>File size</strong>
+            <span>{{game.fileSize}}</span>
+          </div>
+        </div>
+
+        <div class="genres">
+          <strong>Genres:</strong>
+          <span class="genre-tag" *ngFor="let genre of game.genres">
+            {{genre}}
+          </span>
+        </div>
+
+        <div class="tax-info" *ngIf="game">
+          <p>Price includes {{getTaxRate()}}% tax: ${{calculateTax().toFixed(2)}}</p>
+        </div>
+
+        <button class="add-to-cart-btn" (click)="addToCart()">Add To Cart</button>
+
+        <div class="game-description">
+          <h2>Game Description</h2>
+          <p>{{game.description}}</p>
+        </div>
+
+        <div class="comments-section">
+          <h2>{{comments.length}} Comments</h2>
+          <div class="overall-rating">
+            <span class="stars">{{getStarRating(game.rating)}}</span>
+            <span>{{game.rating.toFixed(1)}} Average Rating</span>
+          </div>
+
+          <div class="comment" *ngFor="let comment of pagedComments">
+            <div class="comment-header">
+              <strong>{{comment.author}}</strong>
+              <span class="comment-date">{{comment.date}}</span>
+            </div>
+            <p class="comment-text">{{comment.text}}</p>
+            <div class="comment-actions">
+              <button class="like-btn" (click)="toggleLike(comment)"
+                      [class.liked]="comment.liked">
+                ❤️ Like {{comment.likes}}
+              </button>
+              <button class="reply-btn">Reply</button>
+              <button class="quote-btn">Quote</button>
+            </div>
+          </div>
+
+          <div class="pagination" *ngIf="comments.length > commentsPerPage">
+            <button (click)="prevPage()" [disabled]="currentPage === 1">‹</button>
+            <button *ngFor="let page of [].constructor(totalPages()); let i = index"
+                    (click)="goToPage(i+1)"
+                    [class.active]="currentPage === i+1">
+              {{i+1}}
+            </button>
+            <button (click)="nextPage()" [disabled]="currentPage === totalPages()">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-footer-content></app-footer-content>
+</div>
+
+<ng-template #loading>
+  <div class="loading">
+    <p>Loading game details...</p>
+  </div>
+</ng-template>

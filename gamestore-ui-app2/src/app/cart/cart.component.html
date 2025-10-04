@@ -1,0 +1,72 @@
+<div class="cart">
+  <div class="container">
+    <h1>Cart ({{cartItems.length}} items)</h1>
+
+    <div class="cart-content">
+      <div class="cart-items">
+        <div *ngIf="cartItems.length === 0" class="empty-cart">
+          <p>Your cart is empty</p>
+          <a routerLink="/games" class="continue-shopping">Continue Shopping</a>
+        </div>
+
+        <div class="cart-item" *ngFor="let item of cartItems">
+          <div class="item-image">
+            <img [src]="item.game.imageUrl" [alt]="item.game.title" class="game-image">
+          </div>
+
+          <div class="item-info">
+            <h3>{{item.game.title}}</h3>
+            <p class="publisher">{{item.game.publisher}}</p>
+            <p class="file-size" *ngIf="item.game.fileSize">{{item.game.fileSize}}</p>
+
+            <div class="price-section">
+              <span class="price" [class.discounted]="item.game.discount">
+                ${{getFinalPrice(item.game).toFixed(2)}}
+              </span>
+              <span *ngIf="item.game.discount" class="original-price">
+                ${{item.game.price.toFixed(2)}}
+              </span>
+              <span *ngIf="item.game.discount" class="discount-badge">
+                -{{item.game.discount}}%
+              </span>
+            </div>
+
+            <div class="quantity-controls">
+              <button class="quantity-btn" (click)="decreaseQuantity(item)">-</button>
+              <span class="quantity">{{item.quantity}}</span>
+              <button class="quantity-btn" (click)="increaseQuantity(item)">+</button>
+            </div>
+          </div>
+
+          <div class="item-actions">
+            <button class="cancel-btn" (click)="removeItem(item.game.id)">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-summary" *ngIf="cartItems.length > 0">
+        <h3>Order Summary</h3>
+
+        <div class="summary-line">
+          <span>Subtotal ({{getTotalItems()}} items)</span>
+          <span>${{subtotal.toFixed(2)}}</span>
+        </div>
+
+        <div class="summary-line">
+          <span>Taxes (10%)</span>
+          <span>${{taxAmount.toFixed(2)}}</span>
+        </div>
+
+        <div class="summary-line total">
+          <span>Total</span>
+          <span>${{total.toFixed(2)}}</span>
+        </div>
+
+        <button class="checkout-btn" (click)="checkout()">Proceed to Checkout</button>
+
+        <a routerLink="/games" class="continue-shopping">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+  <app-footer-content></app-footer-content>
+</div>

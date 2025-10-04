@@ -1,0 +1,43 @@
+.footer {
+  background-color:black;
+  color: white;
+  padding: 2rem 0 1rem;
+}
+
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.links-section h4 {
+  color: white;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.links-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+  .links-column a {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 0.9rem;
+  }
+
+    .links-column a:hover {
+      color: #8e44ad;
+    }
+
+.copyright {
+  text-align: center;
+  color: #7f8c8d;
+  padding-top: 1rem;
+  border-top: 1px solid #34495e;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,170 @@
+.footer-content-section {
+  background: #ffffff;
+  color: #333;
+  padding: 3rem 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.footer-column {
+  background-color: lightgray;
+  padding: 2rem;
+  border-radius: 0px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+  .footer-column h3 {
+    color: black;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+  }
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex-grow: 1;
+}
+
+.form-input, .form-textarea {
+  padding: 0.75rem;
+  border: 1px solid;
+  border-color: black;
+  border-radius: 2px;
+  background-color: lightgray;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+  .form-input::placeholder, .form-textarea::placeholder {
+    color: #666;
+  }
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.submit-btn {
+  background-color: darkorange;
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  margin-top: auto;
+}
+
+  .submit-btn:hover {
+    background-color: orange;
+  }
+
+.twitter-updates {
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.tweet {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+  .tweet:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+.tweet-text {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.tweet-link {
+  color: darkorange;
+  text-decoration: underline;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.tweet-meta {
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.follow-us {
+  background-color: darkorange;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  margin-top: auto;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+  .follow-us:hover {
+    background-color: orange;
+  }
+
+.blog-posts {
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.blog-post {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+  .blog-post:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .blog-post p {
+    margin-bottom: 0.5rem;
+    color: #333;
+    line-height: 1.5;
+  }
+
+.read-more {
+  color: darkorange;
+  text-decoration: underline;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.visit-blog {
+  display: inline-block;
+  background-color: darkorange;
+  color: white;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 2px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  text-align: center;
+  margin-top: auto;
+}
+
+  .visit-blog:hover {
+    background-color: orange;
+  }

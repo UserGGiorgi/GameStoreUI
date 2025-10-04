@@ -1,0 +1,99 @@
+.home {
+  background: #ffffff;
+}
+
+.main-content-section {
+  padding: 3rem 0;
+  background: #ffffff;
+}
+
+.content-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.john-rembo-section {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+  .john-rembo-section h1,
+  .playstation-section h2 {
+    margin-top: 0;
+    padding: 0;
+  }
+
+  .john-rembo-section h1 {
+    margin-top: 0;
+    transform: translateY(-4px);
+  }
+
+.content-text p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  color: #555;
+}
+
+.learn-more-btn {
+  background-color: darkorange;
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background 0.3s ease;
+}
+
+  .learn-more-btn:hover {
+    background-color: orange;
+  }
+
+.ps-vr-background {
+  background-image: url('/assets/images/ps-vr-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  color: black;
+  padding: 2rem;
+  border-radius: 8px;
+  height: 400px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  align-items: flex-start;
+}
+
+  .ps-vr-background h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+.ps-vr-content h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.highlight-dot {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+  .highlight-dot::before {
+    content: "•";
+    color: darkorange;
+    font-size: 2rem;
+    position: absolute;
+    left: 0;
+    top: 0.2rem;
+    line-height: 1;
+  }

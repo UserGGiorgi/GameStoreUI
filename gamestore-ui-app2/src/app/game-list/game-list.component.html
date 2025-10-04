@@ -1,0 +1,110 @@
+<div class="game-list">
+  <div class="container">
+    <h1>Games</h1>
+
+    <div class="game-list-content">
+
+      <aside class="filters-sidebar">
+        <div class="filter-section">
+          <h3>Refine Results</h3>
+
+          <div class="filter-group">
+            <label for="sort">Sorting</label>
+            <select id="sort" [(ngModel)]="selectedSort" class="filter-select">
+              <option *ngFor="let option of sortOptions" [value]="option.value">
+                {{option.label}}
+              </option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Price Range</label>
+            <div class="price-inputs">
+              <input type="number" [(ngModel)]="priceRange.min" placeholder="Min" class="price-input">
+              <span>to</span>
+              <input type="number" [(ngModel)]="priceRange.max" placeholder="Max" class="price-input">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Publisher</label>
+            <select [(ngModel)]="selectedPublisher" class="filter-select">
+              <option *ngFor="let publisher of publishers" [value]="publisher">
+                {{publisher}}
+              </option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Genre</label>
+            <div class="checkbox-group">
+              <label *ngFor="let genre of genres" class="checkbox-label">
+                <input type="checkbox"
+                       [checked]="selectedGenres.includes(genre)"
+                       (change)="toggleGenre(genre)">
+                {{genre}}
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Platform</label>
+            <div class="checkbox-group">
+              <label *ngFor="let platform of platforms" class="checkbox-label">
+                <input type="checkbox"
+                       [checked]="selectedPlatforms.includes(platform)"
+                       (change)="togglePlatform(platform)">
+                {{platform}}
+              </label>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="games-main">
+        <div class="games-grid">
+          <div class="game-card" *ngFor="let game of filteredGames">
+            <div class="game-image">
+              <img [src]="game.imageUrl" [alt]="game.title" class="game-img">
+            </div>
+            <div class="game-info">
+              <h3>{{game.title}}</h3>
+              <p class="publisher">{{game.publisher}}</p>
+
+              <div class="price-section">
+                <span class="price" [class.discounted]="game.discount">
+                  ${{getFinalPrice(game).toFixed(2)}}
+                </span>
+                <span *ngIf="game.discount" class="original-price">
+                  ${{game.price.toFixed(2)}}
+                </span>
+                <span *ngIf="game.discount" class="discount-badge">
+                  -{{game.discount}}%
+                </span>
+              </div>
+
+              <div class="rating-section">
+                <span class="stars">{{getStarRating(game.rating)}}</span>
+                <span class="rating-text">({{game.rating}}/5 • {{game.ratingCount}} reviews)</span>
+              </div>
+
+              <div class="game-tags">
+                <span *ngFor="let platform of game.platforms" class="platform-tag">{{platform}}</span>
+              </div>
+
+              <button class="view-details-btn" [routerLink]="['/product', game.id]">
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="filteredGames.length === 0" class="no-games">
+          <p>No games found matching your filters.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-footer-content></app-footer-content>
+</div>

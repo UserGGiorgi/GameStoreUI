@@ -1,0 +1,21 @@
+<header class="header">
+  <div class="header-background">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">logo</div>
+        <div class="tagline">
+          <div class="tagline-1">What Can Make Your Life Easier?</div>
+          <div class="tagline-2">Empowered Solutions with Simple Process</div>
+        </div>
+        <nav class="nav">
+          <a routerLink="/">Home</a>
+          <a routerLink="/games">Games</a>
+          <a routerLink="/cart" class="cart-link">
+            Cart
+            <span class="cart-count" *ngIf="cartItemCount > 0">{{cartItemCount}}</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
