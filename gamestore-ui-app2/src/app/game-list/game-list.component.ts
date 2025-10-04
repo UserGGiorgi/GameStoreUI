@@ -16,12 +16,6 @@ import { GameService } from '../services/game.service';
 export class GameListComponent implements OnInit {
   games: Game[] = [];
 
-  constructor(private gameService: GameService) { }
-
-  ngOnInit(): void {
-    this.games = this.gameService.getAllGames();
-  }
-
   sortOptions: SortOption[] = [
     { value: 'title', label: 'Alphabetical' },
     { value: 'price', label: 'Price: Low to High' },
@@ -30,8 +24,8 @@ export class GameListComponent implements OnInit {
     { value: 'releaseDate', label: 'Newest First' }
   ];
 
-  publishers: string[] = ['All Publishers', 'Capcom', 'IO Interactive', 'CD Projekt Red', 'Naughty Dog', 'Santa Monica Studio', 'Bandai Namco', 'VectorCell'];
-  genres: string[] = ['Action', 'Adventure', 'Horror', 'RPG', 'Sci-Fi', 'Stealth', 'Survival', 'Fantasy', 'Drama', 'VR'];
+  publishers: string[] = ['All Publishers', 'Capcom', 'IO Interactive', 'CD Projekt Red', 'Naughty Dog', 'VectorCell'];
+  genres: string[] = ['Action', 'Adventure', 'Horror', 'RPG', 'Sci-Fi', 'Stealth', 'Survival', 'Drama', 'VR'];
   platforms: string[] = ['PS4', 'PS5', 'XBOX', 'PC', 'PSVR'];
 
   selectedSort: string = 'title';
@@ -39,6 +33,40 @@ export class GameListComponent implements OnInit {
   selectedGenres: string[] = [];
   selectedPlatforms: string[] = [];
   priceRange = { min: 0, max: 100 };
+
+  constructor(private gameService: GameService) { }
+
+  ngOnInit(): void {
+    this.loadGames();
+  }
+
+  loadGames(): void {
+    console.log('🔄 Loading games from backend API...');
+    console.log('🌐 Current language:', this.gameService.getCurrentLanguage());
+    console.log('🔗 API URL:', this.gameService['apiUrl']);
+
+    this.gameService.getAllGames().subscribe({
+      next: (games) => {
+        console.log('✅ Games loaded from backend - Raw response:', games);
+        console.log('📊 Number of games received:', games.length);
+        console.log('🔍 First game details:', games[0]);
+
+        this.games = games;
+
+        console.log('🎯 Games array after assignment:', this.games);
+        console.log('🎯 Filtered games count:', this.filteredGames.length);
+      },
+      error: (error) => {
+        console.error('❌ Error loading games from backend:', error);
+        console.error('🔧 Error details:', {
+          message: error.message,
+          status: error.status,
+          statusText: error.statusText,
+          url: error.url
+        });
+      }
+    });
+  }
 
   get filteredGames(): Game[] {
     let filtered = this.games;
@@ -60,7 +88,7 @@ export class GameListComponent implements OnInit {
     }
 
     filtered = filtered.filter(game => {
-      const finalPrice = game.discount ? game.price * (1 - game.discount / 100) : game.price;
+      const finalPrice = this.getFinalPrice(game);
       return finalPrice >= this.priceRange.min && finalPrice <= this.priceRange.max;
     });
 
@@ -111,7 +139,6 @@ export class GameListComponent implements OnInit {
     const fullStars = Math.floor(rating);
     const halfStar = rating % 1 >= 0.5;
     const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
-
     return '★'.repeat(fullStars) + (halfStar ? '½' : '') + '☆'.repeat(emptyStars);
   }
 }

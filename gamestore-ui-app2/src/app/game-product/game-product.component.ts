@@ -33,7 +33,6 @@ export class GameProductComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.routeSub = this.route.paramMap.subscribe(params => {
       const gameId = Number(params.get('id'));
-      console.log('Route changed - Game ID:', gameId);
       this.loadGameData(gameId);
     });
   }
@@ -49,19 +48,18 @@ export class GameProductComponent implements OnInit, OnDestroy {
     this.comments = [];
     this.currentPage = 1;
 
-    this.game = this.gameService.getGameById(gameId);
-    console.log('Game loaded:', this.game);
-
-    if (this.game) {
-      this.comments = this.gameService.getCommentsByGameId(gameId);
-      console.log('Comments loaded:', this.comments);
-    } else {
-      console.warn('Game not found for ID:', gameId);
-    }
+    this.gameService.getGameById(gameId).subscribe({
+      next: (game) => {
+        this.game = game;
+      },
+      error: (error) => {
+        console.error('Error loading game:', error);
+      }
+    });
   }
 
   getAvailableGameIds(): number[] {
-    return this.gameService.getAllGames().map(game => game.id);
+    return [1, 2, 3];
   }
 
   getAdditionalImages(): string[] {
