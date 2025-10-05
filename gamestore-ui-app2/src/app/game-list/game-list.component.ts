@@ -15,6 +15,8 @@ import { GameService } from '../services/game.service';
 })
 export class GameListComponent implements OnInit {
   games: Game[] = [];
+  currentLanguage: string = 'en';
+  isLoading: boolean = false;
 
   sortOptions: SortOption[] = [
     { value: 'title', label: 'Alphabetical' },
@@ -37,33 +39,65 @@ export class GameListComponent implements OnInit {
   constructor(private gameService: GameService) { }
 
   ngOnInit(): void {
+    const storedLanguage = localStorage.getItem('preferredLanguage');
+    this.currentLanguage = storedLanguage || 'en';
+    this.gameService.setLanguage(this.currentLanguage);
+
+    console.log('🚀 Initializing GameListComponent');
+    console.log('🌐 Initial language:', this.currentLanguage);
+
     this.loadGames();
+  }
+
+  changeLanguage(language: string): void {
+    if (this.currentLanguage === language) return;
+
+    console.log(`🔄 Changing language to: ${language}`);
+    this.currentLanguage = language;
+    this.gameService.setLanguage(language);
+    this.isLoading = true;
+
+    this.loadGames();
+  }
+
+  getLanguageName(langCode: string): string {
+    const languageNames: { [key: string]: string } = {
+      'en': 'English',
+      'ka': 'ქართული',
+      'fr': 'Français'
+    };
+    return languageNames[langCode] || langCode;
   }
 
   loadGames(): void {
     console.log('🔄 Loading games from backend API...');
-    console.log('🌐 Current language:', this.gameService.getCurrentLanguage());
+    console.log('🌐 Current language:', this.currentLanguage);
     console.log('🔗 API URL:', this.gameService['apiUrl']);
+
+    this.isLoading = true;
 
     this.gameService.getAllGames().subscribe({
       next: (games) => {
-        console.log('✅ Games loaded from backend - Raw response:', games);
-        console.log('📊 Number of games received:', games.length);
+        console.log(`✅ Successfully loaded ${games.length} games in ${this.currentLanguage}`);
         console.log('🔍 First game details:', games[0]);
 
         this.games = games;
+        this.isLoading = false;
 
         console.log('🎯 Games array after assignment:', this.games);
         console.log('🎯 Filtered games count:', this.filteredGames.length);
       },
       error: (error) => {
-        console.error('❌ Error loading games from backend:', error);
+        console.error(`❌ Error loading games in ${this.currentLanguage}:`, error);
         console.error('🔧 Error details:', {
           message: error.message,
           status: error.status,
           statusText: error.statusText,
           url: error.url
         });
+
+        this.isLoading = false;
+        alert(`Cannot load games in ${this.getLanguageName(this.currentLanguage)}. Please make sure the backend API is running.`);
       }
     });
   }
@@ -140,5 +174,16 @@ export class GameListComponent implements OnInit {
     const halfStar = rating % 1 >= 0.5;
     const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
     return '★'.repeat(fullStars) + (halfStar ? '½' : '') + '☆'.repeat(emptyStars);
+  }
+
+  isLanguageActive(language: string): boolean {
+    return this.currentLanguage === language;
+  }
+  clearFilters(): void {
+    this.selectedPublisher = 'All Publishers';
+    this.selectedGenres = [];
+    this.selectedPlatforms = [];
+    this.priceRange = { min: 0, max: 100 };
+    this.selectedSort = 'title';
   }
 }
